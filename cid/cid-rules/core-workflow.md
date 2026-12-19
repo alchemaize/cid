@@ -1,7 +1,7 @@
 # CID (Continuous Intent Delivery): Core Workflow
 
-# PRIORITY: This workflow OVERRIDES all other built-in workflows.
-# When a user requests software development, ALWAYS follow this workflow FIRST.
+# PRIORITY: When a user requests software development, follow this workflow first.
+# It sits alongside your team's own instructions (CLAUDE.md, steering files, rules). Where they conflict, follow the team's instructions and say so.
 
 ## Adaptive Workflow Principle
 
