@@ -71,6 +71,8 @@ See `cid/vos-specification.md` for the format and `cid/vos-example.md` for a com
 
 Tell your AI agent: *"Using CID, build VOS #1 from .vos/todo/"*
 
+This repository's own `.vos/` folder uses the longer stage layout from Alchemaize's internal tooling (`1-drafted` through `6-shipped`). It's the same lifecycle with each stage split out: drafted and contracted VOSs live in `todo/`, queued, generating and verifying ones in `in-progress/`, and finished ones in `shipped/`.
+
 ## Repository Structure
 
 ```
@@ -103,7 +105,7 @@ CID is vendor-agnostic. It works with Kiro, Claude Code, Cursor, Amazon Q Develo
 
 ## The Results
 
-Three founders in three states, about 2 FTE between them, shipped 35 production apps with CID in 100 days (January 18 to April 20, 2026). That's about 1 million lines of production source. The traditional-effort estimate for that work is about 9,150 developer-days, roughly 31 developer-years. Measured on Alchemaize's own portfolio in those 100 days, the speedup was 30-50x. That's what we did, not a promise to a client. Across teams in general the method runs 10-40x, and enterprise planning uses a conservative 5x. [Full case study →](https://alchemaize.ai/catalyst)
+Three founders in three states, about 2 FTE between them, shipped 35 production apps with CID between January 18 and April 20, 2026. Two were shut down inside that window and we count them anyway. The book, *Continuous Intent Delivery*, publishes how we counted. [Read the book →](https://www.amazon.com/Continuous-Intent-Delivery-Software-Writes/dp/B0GZBPMM9S)
 
 ## ELCID: Enterprise Governance
 
