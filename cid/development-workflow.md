@@ -11,7 +11,7 @@ All code generation follows a strict TDD red-green-refactor cycle. This is not o
 1. Write the test first. It must fail (RED). The code under test either does not exist or returns a placeholder.
 2. Write the minimal code to make the test pass (GREEN). No more than what the test requires.
 3. Refactor for clarity, security, and maintainability without changing behavior. The test still passes.
-4. During the cycle, run tests only for the file or function being tested — not the full suite.
+4. During the cycle, run tests only for the file or function being tested, not the full suite.
 5. Fix all compiler warnings and errors before proceeding to the next task.
 6. Do not use mocks for internal modules or database access. Mock only external services (third-party APIs, email, webhooks).
 7. Do not write dummy or sanity-check tests. Start with the primary success scenario, then cover alternate paths, error paths, and edge cases.
@@ -22,7 +22,7 @@ For each task in the VOS task plan:
 
 1. Create the module/function with a placeholder return (e.g., `throw new Error('TODO')` or equivalent).
 2. Write one test for the primary success scenario.
-3. Run the test — it must fail (RED) because the implementation is a placeholder. If it fails for any other reason (syntax, imports, compilation), fix those first.
+3. Run the test. It must fail (RED) because the implementation is a placeholder. If it fails for any other reason (syntax, imports, compilation), fix those first.
 4. Implement the minimal code to make the test pass (GREEN). The code must be clean, readable, and secure.
 5. Refactor if there are opportunities to improve readability, performance, or security. Ask the user before refactoring if the change is non-trivial.
 6. Repeat for remaining scenarios: alternate paths, error paths, edge cases.
@@ -35,7 +35,7 @@ Work is executed one sub-task at a time with user oversight.
 
 - Never propose code changes for multiple sub-tasks in one interaction.
 - Keep changes focused on the single sub-task being executed.
-- Brief explanations — state what was done, not verbose details.
+- Brief explanations: state what was done, not verbose details.
 - If the user provides feedback, adjust and re-present before proceeding.
 - If the user says "skip," skip that task or sub-task.
 - If the user says "edit" or "refine," iterate until they approve.
@@ -79,7 +79,7 @@ Example: `VOS-12 Task 1.0: Create recurring invoice generation service`
 ### 3.2 Resuming a VOS
 
 1. Check for tasks already marked `[x]`.
-2. Verify completed tasks against git history — if inconclusive, ask the user.
+2. Verify completed tasks against git history. If inconclusive, ask the user.
 3. Resume from the last confirmed completed task.
 
 ### 3.3 Completing a VOS
@@ -107,5 +107,5 @@ Example: `VOS-12 Task 1.0: Create recurring invoice generation service`
 ## 6. Handling Failures
 
 - If a test fails for reasons unrelated to the current task, fix it before proceeding. Do not accumulate broken tests.
-- If the task plan is wrong (steps are incorrect or incomplete), update the VOS HOW section with the correct steps before continuing. The VOS is the source of truth — if reality diverges from the plan, update the plan.
+- If the task plan is wrong (steps are incorrect or incomplete), update the VOS HOW section with the correct steps before continuing. The VOS is the source of truth: if reality diverges from the plan, update the plan.
 - If the agent is stuck, say so. Do not guess or trial-and-error. Ask the user for guidance.

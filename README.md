@@ -1,4 +1,4 @@
-# CID — Continuous Intent Delivery
+# CID: Continuous Intent Delivery
 
 **The development methodology for the AI-native era.**
 
@@ -6,7 +6,7 @@ CID is the first software development framework designed from a blank sheet for 
 
 ## The Problem
 
-Every framework your team uses — Scrum, SAFe, Kanban — was designed to coordinate human coding throughput. AI removed that bottleneck. The new bottleneck is **intent clarity** and **verification rigor**. CID optimizes for the new bottleneck.
+Every framework your team uses (Scrum, SAFe, Kanban) was designed to coordinate human coding throughput. AI removed that bottleneck. The new bottleneck is **intent clarity** and **verification rigor**. CID optimizes for the new bottleneck.
 
 ## The CID Pipeline
 
@@ -16,21 +16,21 @@ INTENT → CONTEXT → GENERATION → VERIFICATION → OBSERVATION
   └────────────── feedback edges ──────────────────────┘
 ```
 
-- **Intent** — Write a Verifiable Outcome Slice (VOS): WHY, WHAT (Gherkin), CONTEXT, OUTCOME
-- **Context** — Curate 5-15 files the AI needs (not the whole codebase)
-- **Generation** — AI executes the task plan with TDD (test first, then code)
-- **Verification** — Acceptance contract runs. All scenarios pass or it doesn't ship.
-- **Observation** — Measure the outcome hypothesis in production
+- **Intent**: Write a Verifiable Outcome Slice (VOS): WHY, WHAT (Gherkin), CONTEXT, OUTCOME
+- **Context**: Curate 5-15 files the AI needs (not the whole codebase)
+- **Generation**: AI executes the task plan with TDD (test first, then code)
+- **Verification**: Acceptance contract runs. All scenarios pass or it doesn't ship.
+- **Observation**: Measure the outcome hypothesis in production
 
 The pipeline runs forward. The feedback edges run backward: a verification failure can refine the context, an observation can author a new intent, a generation result can prompt a revision to the intent itself. The forward path is the pipeline; the reverse edges are what keep it learning.
 
 ## Three Roles
 
-| Role | Job | Replaces |
+| Role | Job | Usually played by |
 |------|-----|----------|
-| **Intent Engineer** | Writes the WHY and WHAT. Curates context. | Product Owner, BA, most of PM |
-| **AI Orchestrator** | Operates AI agents. Catches drift. Makes architectural calls. | Senior Engineer |
-| **Verification Owner** | Designs acceptance contracts. Makes speed safe. | QA Lead (but upstream) |
+| **Intent Engineer** | Writes the WHY and WHAT. Curates context. | A product owner, business analyst or product manager |
+| **AI Orchestrator** | Operates AI agents. Catches drift. Makes architectural calls. | A senior engineer or tech lead |
+| **Verification Owner** | Designs acceptance contracts. Makes speed safe. | A QA lead or test architect, working upstream of generation |
 
 Roles are functions, not headcount. A pod runs at 1-3 FTE.
 
@@ -103,13 +103,13 @@ CID is vendor-agnostic. It works with Kiro, Claude Code, Cursor, Amazon Q Develo
 
 ## The Results
 
-A 2-FTE CID pod (3 people, partial allocation) built 35 production applications — ~1M lines of code — in 15 weeks. The equivalent traditional effort: ~31 developer-years. [Full case study →](https://alchemaize.ai/catalyst)
+Three founders in three states, about 2 FTE between them, shipped 35 production apps with CID in 100 days (January 18 to April 20, 2026). That's about 1 million lines of production source. The traditional-effort estimate for that work is about 9,150 developer-days, roughly 31 developer-years. Measured on Alchemaize's own portfolio in those 100 days, the speedup was 30-50x. That's what we did, not a promise to a client. Across teams in general the method runs 10-40x, and enterprise planning uses a conservative 5x. [Full case study →](https://alchemaize.ai/catalyst)
 
-## ELCID — Enterprise Governance
+## ELCID: Enterprise Governance
 
-ELCID scales CID across multiple teams with:
-- Portfolio of Intents (replaces project roadmaps)
-- Intent stream funding (replaces project budgets)
+ELCID scales CID across multiple teams. It runs alongside your existing portfolio governance and gives it a path to evolve:
+- Portfolio of Intents (works next to project roadmaps, and can take them over as streams prove out)
+- Intent stream funding (an alternative to per-project budgets that a finance team can pilot on one stream first)
 - Four metrics: cycle time, verification rate, outcome delta, cost per intent
 - Three enterprise roles: Intent Portfolio Lead, Stream Architect, Verification Officer
 - One ceremony: Monthly Intent Review (90 minutes)
@@ -118,15 +118,15 @@ See `ELCID_Framework.md` for the full enterprise framework.
 
 ## Compliance Extensions
 
-The HIPAA, FedRAMP, and Financial Services rule documents are now in `extensions/compliance/`. They are open under Apache 2.0, like the rest of the repo. The rule documents are the substance of Chapter 11's argument: numbered rules, mapped to specific regulatory citations, with verification criteria written precisely enough for an automated checker to enforce.
+The compliance rule packs are in `extensions/compliance/`, open under Apache 2.0 like the rest of the repo. They're aligned to HIPAA, PCI DSS and FedRAMP (NIST 800-53) control families. The rule documents are the substance of Chapter 11's argument: numbered rules, mapped to specific regulatory citations, with verification criteria written precisely enough for an automated checker to run. They run in the verification step and produce evidence your assessor reviews. They don't certify a system, and they don't replace an assessment.
 
-The runner that loads these rules into a live stream and enforces them at generation time ships with [Catalyst](https://alchemaize.ai/catalyst) (commercial). The rule documents are designed so a team can roll its own runner from them; the format is plain Markdown with a stable structure.
+The runner that loads these rules into a live stream and checks them at generation time ships with [Catalyst](https://alchemaize.ai/catalyst) (commercial). The rule documents are designed so a team can roll its own runner from them; the format is plain Markdown with a stable structure.
 
-A fourth extension (banking — GLBA, NYDFS, FFIEC, BSA/AML) ships only with Catalyst at this time.
+A fourth extension (banking: GLBA, NYDFS, FFIEC, BSA/AML) ships only with Catalyst at this time.
 
 ## Catalyst
 
-[Catalyst](https://alchemaize.ai/catalyst) is Alchemaize's commercial offering for CID/ELCID adoption — workshops, the rule runner, the quality evaluator, the banking extension, and expert coaching. CID is open. Catalyst makes adoption faster.
+[Catalyst](https://alchemaize.ai/catalyst) is Alchemaize's commercial offering for CID/ELCID adoption: workshops, the rule runner, the quality evaluator, the banking extension, and expert coaching. CID is open. Catalyst makes adoption faster.
 
 ## License
 

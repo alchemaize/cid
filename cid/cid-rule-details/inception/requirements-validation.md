@@ -1,21 +1,21 @@
-# Requirements Validation — Detailed Steps
+# Requirements Validation: Detailed Steps
 
 ## Purpose
 Validate the VOS against the codebase and gather any missing requirements. Depth adapts to complexity.
 
 ## Depth Determination
 
-**Minimal** — Use when:
+**Minimal**: Use when:
 - Request is simple and clear
 - Single component change
 - Low risk, well-understood domain
 
-**Standard** — Use when:
+**Standard**: Use when:
 - Normal complexity
 - Multiple components affected
 - Some ambiguity in requirements
 
-**Comprehensive** — Use when:
+**Comprehensive**: Use when:
 - Complex, high-risk change
 - New domain or architecture
 - Compliance requirements apply

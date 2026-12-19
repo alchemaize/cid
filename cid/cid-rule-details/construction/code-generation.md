@@ -1,11 +1,11 @@
-# Code Generation — Detailed Steps
+# Code Generation: Detailed Steps
 
 ## Purpose
 Generate code following the VOS task plan with TDD-first verification.
 
 ## Two Parts
 
-### Part 1 — Planning
+### Part 1: Planning
 1. Load the VOS task plan
 2. Load the context bundle
 3. Load any enabled extension rules
@@ -15,7 +15,7 @@ Generate code following the VOS task plan with TDD-first verification.
 7. Present the plan to the user for approval
 8. Do NOT proceed to Part 2 until the user approves
 
-### Part 2 — Generation
+### Part 2: Generation
 Execute the approved plan following the development workflow:
 
 **For each parent task:**
@@ -35,12 +35,12 @@ Execute the approved plan following the development workflow:
 
 **Extension Compliance:**
 - At each task completion, verify compliance with enabled extension rules
-- Non-compliance is a blocking finding — fix before proceeding
+- Non-compliance is a blocking finding; fix before proceeding
 - Log compliance status
 
 **Completion:**
 Present standardized 2-option message:
-- A) Request Changes — describe what needs to change
+- A) Request Changes: describe what needs to change
 - B) Continue to Next Stage
 
 Do NOT create 3-option menus or other navigation patterns.

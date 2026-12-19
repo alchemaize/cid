@@ -4,7 +4,7 @@ When resuming a CID workflow in a new session:
 
 ## 1. Check for Existing State
 
-1. Look for `.vos/in-progress/` — any VOS here has unfinished work
+1. Look for `.vos/in-progress/`; any VOS here has unfinished work
 2. Read the VOS document and check which tasks are marked `[x]`
 3. Verify completed tasks against git history (`git log --stat`)
 4. If inconclusive, ask the user which tasks are actually complete
@@ -20,7 +20,7 @@ When resuming a CID workflow in a new session:
 
 ## 3. Context Reset
 
-When resuming in a new session, the AI agent starts with a fresh context window. This is a feature, not a bug — it prevents context drift that degrades output quality over long sessions.
+When resuming in a new session, the AI agent starts with a fresh context window. This is a feature, not a bug. It prevents context drift that degrades output quality over long sessions.
 
 Load only:
 - The VOS document (current state with checkboxes)

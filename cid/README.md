@@ -1,4 +1,4 @@
-# CID — Continuous Intent Delivery
+# CID: Continuous Intent Delivery
 
 The team-level practice methodology for AI-native software development.
 
@@ -54,11 +54,11 @@ cp -R <catalyst-path>/cid/cid-rule-details/ .cid-rule-details/
 
 ## Key Concepts
 
-- **VOS (Verifiable Outcome Slice)** — The atomic unit of work. Contains WHY, WHAT, HOW, context, and outcome hypothesis.
-- **Adaptive Workflow** — Three phases (Inception, Construction, Operations) that execute only when they add value.
-- **Verification-First** — Acceptance contracts before generation. TDD throughout. No exceptions.
-- **Incremental Generation** — One sub-task at a time. User approval between parent tasks. Git discipline at every checkpoint.
-- **Compliance Extensions** — Modular, opt-in rule sets for industry-specific requirements.
+- **VOS (Verifiable Outcome Slice)**: The atomic unit of work. Contains WHY, WHAT, HOW, context, and outcome hypothesis.
+- **Adaptive Workflow**: Three phases (Inception, Construction, Operations) that execute only when they add value.
+- **Verification-First**: Acceptance contracts before generation. TDD throughout. No exceptions.
+- **Incremental Generation**: One sub-task at a time. User approval between parent tasks. Git discipline at every checkpoint.
+- **Compliance Extensions**: Modular, opt-in rule sets for industry-specific requirements.
 
 ## Vendor Agnostic
 
@@ -66,4 +66,4 @@ CID works with any AI coding tool, any cloud provider, any programming language.
 
 ## Relationship to ELCID
 
-CID is the team-level practice. ELCID is the enterprise governance layer that scales CID across many streams. CATALYST is Alchemaize's commercial offering — the consulting, extensions, evaluator, and workshops that make CID adoption faster. A team can practice CID without ELCID or CATALYST.
+CID is the team-level practice. ELCID is the enterprise governance layer that scales CID across many streams. CATALYST is Alchemaize's commercial offering: the consulting, extensions, evaluator and workshops that make CID adoption faster. A team can practice CID without ELCID or CATALYST.

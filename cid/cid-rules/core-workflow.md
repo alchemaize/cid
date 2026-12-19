@@ -1,4 +1,4 @@
-# CID — Continuous Intent Delivery: Core Workflow
+# CID (Continuous Intent Delivery): Core Workflow
 
 # PRIORITY: This workflow OVERRIDES all other built-in workflows.
 # When a user requests software development, ALWAYS follow this workflow FIRST.
@@ -23,13 +23,13 @@ When performing any phase, load relevant rule detail files. Check these paths in
 All rule detail file references are relative to whichever directory was resolved above.
 
 **Common Rules**: Load at workflow start:
-- `common/process-overview.md` — workflow overview
-- `common/session-continuity.md` — session resumption
-- `common/content-validation.md` — content validation requirements
+- `common/process-overview.md`: workflow overview
+- `common/session-continuity.md`: session resumption
+- `common/content-validation.md`: content validation requirements
 
 ## MANDATORY: Extensions Loading
 
-At workflow start, scan the `extensions/` directory but load ONLY `*.opt-in.md` files — not full rule files.
+At workflow start, scan the `extensions/` directory but load ONLY `*.opt-in.md` files, not full rule files.
 
 **Loading process**:
 1. List subdirectories under `extensions/`
@@ -38,7 +38,7 @@ At workflow start, scan the `extensions/` directory but load ONLY `*.opt-in.md` 
 4. When user opts IN, load the corresponding rules file (strip `.opt-in.md`, append `.md`)
 5. When user opts OUT, the rules file is never loaded
 
-**Enforcement**: Enabled extension rules are blocking constraints. Non-compliance is a blocking finding — do not advance the VOS until resolved.
+**Enforcement**: Enabled extension rules are blocking constraints. Non-compliance is a blocking finding; do not advance the VOS until resolved.
 
 ## MANDATORY: VOS Protocol
 
@@ -78,7 +78,7 @@ All code generation follows the protocols in `development-workflow.md`:
 6. Determine next phase: Reverse Engineering (brownfield, no artifacts) or Requirements Validation
 7. Automatically proceed
 
-### Reverse Engineering (CONDITIONAL — Brownfield Only)
+### Reverse Engineering (CONDITIONAL: Brownfield Only)
 
 **Execute IF**: Existing codebase detected, no previous analysis artifacts.
 **Skip IF**: Greenfield project or previous analysis exists.
@@ -89,12 +89,12 @@ All code generation follows the protocols in `development-workflow.md`:
 4. Generate component inventory and interaction diagrams
 5. **Wait for user approval** before proceeding
 
-### Requirements Validation (ALWAYS — Adaptive Depth)
+### Requirements Validation (ALWAYS: Adaptive Depth)
 
 **Depth varies based on request clarity and complexity:**
-- **Minimal**: Simple, clear request — validate intent against codebase
-- **Standard**: Normal complexity — gather functional and non-functional requirements
-- **Comprehensive**: Complex, high-risk — detailed requirements with traceability
+- **Minimal**: Simple, clear request; validate intent against codebase
+- **Standard**: Normal complexity; gather functional and non-functional requirements
+- **Comprehensive**: Complex, high-risk; detailed requirements with traceability
 
 1. Load reverse engineering artifacts (if brownfield)
 2. Analyze user request (intent analysis)
@@ -120,7 +120,7 @@ All code generation follows the protocols in `development-workflow.md`:
 2. Determine which Construction phases to execute
 3. Determine depth level for each phase
 4. Generate workflow visualization
-5. **Wait for user approval** — user can override recommendations
+5. **Wait for user approval**: user can override recommendations
 
 ### Application Design (CONDITIONAL)
 
@@ -187,16 +187,16 @@ For each unit of work, execute the following in sequence:
 
 **Two parts:**
 
-**Part 1 — Planning**: Create detailed code generation plan with explicit steps. Get user approval.
+**Part 1, Planning**: Create detailed code generation plan with explicit steps. Get user approval.
 
-**Part 2 — Generation**: Execute the approved plan following the development workflow:
+**Part 2, Generation**: Execute the approved plan following the development workflow:
 - TDD red-green-refactor for every task
 - One sub-task at a time
 - Mark checkboxes immediately on completion
 - Commit at every parent task completion
 - **Wait for user approval**: "Request Changes" or "Continue"
 
-### Build and Test (ALWAYS — after all units complete)
+### Build and Test (ALWAYS: after all units complete)
 
 1. Generate build instructions for all units
 2. Run full test suite

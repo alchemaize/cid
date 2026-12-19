@@ -5,12 +5,12 @@
 The billing team currently generates invoices manually at the end of each month, a process that takes 4+ hours and is error-prone. Automating recurring invoice generation eliminates manual work, reduces billing errors, and ensures customers receive invoices on time. This VOS supports the "Billing Automation" strategic intent by delivering the core generation capability that all downstream billing features depend on.
 
 ### Depends On
-- VOS #10 — Billing domain setup (shipped)
-- VOS #11 — Invoice data model and storage (shipped)
+- VOS #10: Billing domain setup (shipped)
+- VOS #11: Invoice data model and storage (shipped)
 
 ### Enables
-- VOS #15 — Invoice email delivery
-- VOS #18 — Payment reconciliation
+- VOS #15: Invoice email delivery
+- VOS #18: Payment reconciliation
 
 ## WHAT
 
@@ -71,24 +71,24 @@ TDD-first with red-green-refactor for all tasks. Tests use the existing DynamoDB
 
 * [ ] 1.0 - Create the recurring invoice generation service
   - [ ] 1.1 - Create `src/billing/services/generate-recurring-invoice.ts` with the public function signature returning a placeholder
-  - [ ] 1.2 - Write test: generate invoice on schedule (primary success path) — expect RED
-  - [ ] 1.3 - Implement minimal logic to make the test pass — expect GREEN
+  - [ ] 1.2 - Write test: generate invoice on schedule (primary success path), expect RED
+  - [ ] 1.3 - Implement minimal logic to make the test pass, expect GREEN
   - [ ] 1.4 - Refactor if opportunities exist
 * [ ] 2.0 - Add proration calculation
-  - [ ] 2.1 - Write test: generate invoice with prorated charges — expect RED
-  - [ ] 2.2 - Implement proration logic — expect GREEN
+  - [ ] 2.1 - Write test: generate invoice with prorated charges, expect RED
+  - [ ] 2.2 - Implement proration logic, expect GREEN
   - [ ] 2.3 - Refactor: extract proration into `src/billing/utils/prorate.ts` if logic is non-trivial
 * [ ] 3.0 - Add subscription status checks
-  - [ ] 3.1 - Write test: skip generation for paused subscriptions — expect RED
-  - [ ] 3.2 - Implement subscription status guard — expect GREEN
+  - [ ] 3.1 - Write test: skip generation for paused subscriptions, expect RED
+  - [ ] 3.2 - Implement subscription status guard, expect GREEN
 * [ ] 4.0 - Add error handling and retry logic
-  - [ ] 4.1 - Write test: handle generation failure with retries — expect RED
-  - [ ] 4.2 - Implement retry with exponential backoff — expect GREEN
-  - [ ] 4.3 - Write test: alert on exhausted retries — expect RED
-  - [ ] 4.4 - Implement alert dispatch — expect GREEN
+  - [ ] 4.1 - Write test: handle generation failure with retries, expect RED
+  - [ ] 4.2 - Implement retry with exponential backoff, expect GREEN
+  - [ ] 4.3 - Write test: alert on exhausted retries, expect RED
+  - [ ] 4.4 - Implement alert dispatch, expect GREEN
 * [ ] 5.0 - Add idempotency guard
-  - [ ] 5.1 - Write test: prevent duplicate invoices — expect RED
-  - [ ] 5.2 - Implement duplicate detection — expect GREEN
+  - [ ] 5.1 - Write test: prevent duplicate invoices, expect RED
+  - [ ] 5.2 - Implement duplicate detection, expect GREEN
 * [ ] 6.0 - Create the EventBridge scheduled Lambda handler
   - [ ] 6.1 - Create `src/billing/handlers/recurring-invoice-handler.ts` that invokes the generation service
   - [ ] 6.2 - Write integration test: handler processes a batch of due subscriptions
@@ -99,17 +99,17 @@ TDD-first with red-green-refactor for all tasks. Tests use the existing DynamoDB
 ### Context Bundle
 
 **Code:**
-- `src/billing/types.ts` — Invoice, LineItem, Subscription types from VOS #11
-- `src/billing/services/` — existing service patterns from VOS #10
-- `src/billing/repositories/invoice-repository.ts` — DynamoDB operations from VOS #11
-- `tests/billing/fixtures/` — test fixtures and DynamoDB local setup
+- `src/billing/types.ts`: Invoice, LineItem, Subscription types from VOS #11
+- `src/billing/services/`: existing service patterns from VOS #10
+- `src/billing/repositories/invoice-repository.ts`: DynamoDB operations from VOS #11
+- `tests/billing/fixtures/`: test fixtures and DynamoDB local setup
 
 **Schemas:**
-- `docs/api/billing-api.yaml` — OpenAPI spec (invoice endpoints)
+- `docs/api/billing-api.yaml`: OpenAPI spec (invoice endpoints)
 
 **Prior VOSs:**
-- VOS #10 — Billing domain setup: established service patterns, DynamoDB table design
-- VOS #11 — Invoice data model: Invoice/LineItem types, repository layer
+- VOS #10: Billing domain setup: established service patterns, DynamoDB table design
+- VOS #11: Invoice data model: Invoice/LineItem types, repository layer
 
 **Architecture:**
 - Lambda + EventBridge for scheduling

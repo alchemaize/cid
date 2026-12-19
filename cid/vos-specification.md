@@ -2,7 +2,7 @@
 
 A Verifiable Outcome Slice (VOS) is a self-contained document that describes a single unit of user-observable value. It is the atomic unit of work in CID.
 
-Every VOS is a markdown file with one H1 header as the title, followed by five required H2 sections. The document must be concise and precise — developers and AI agents prefer communication that is as direct as possible.
+Every VOS is a markdown file with one H1 header as the title, followed by five required H2 sections. The document must be concise and precise; developers and AI agents prefer communication that is as direct as possible.
 
 ## 1. VOS Title and Numbering
 
@@ -31,7 +31,7 @@ Example: `12_feature_billing-invoices_add-recurring-invoice-generation.md`
 
 ## 2. Required Sections
 
-### 2.1 WHY — Intent Statement
+### 2.1 WHY: Intent Statement
 
 The motivation for this change. One paragraph maximum. Must answer:
 - What business problem does this solve?
@@ -41,10 +41,10 @@ The motivation for this change. One paragraph maximum. Must answer:
 If you cannot state the intent in one paragraph, the slice is too large. Split it.
 
 Optional subsections:
-- **Depends On** — VOS numbers this one requires to be shipped first
-- **Enables** — VOS numbers that depend on this one
+- **Depends On**: VOS numbers this one requires to be shipped first
+- **Enables**: VOS numbers that depend on this one
 
-### 2.2 WHAT — Acceptance Contract
+### 2.2 WHAT: Acceptance Contract
 
 The executable specification that defines "done." Written in Gherkin before generation begins. Every scenario must be independently verifiable.
 
@@ -74,7 +74,7 @@ Rules:
 - Scenarios must be specific enough that an automated test can be written directly from them
 - If the WHAT cannot be expressed in Gherkin (e.g., pure infrastructure), use structured acceptance criteria with clear pass/fail checks
 
-### 2.3 HOW — Task Plan
+### 2.3 HOW: Task Plan
 
 The step-by-step implementation plan. Proposed by the AI agent, reviewed and approved by the intent engineer before execution begins.
 
@@ -96,12 +96,12 @@ The step-by-step implementation plan. Proposed by the AI agent, reviewed and app
 Rules:
 - Tasks follow the order of Gherkin scenarios where applicable
 - Each sub-task is small enough to be completed and verified in one interaction
-- Test tasks follow TDD red-green-refactor — no need to spell out TDD steps as sub-tasks (the development workflow enforces them)
+- Test tasks follow TDD red-green-refactor. There's no need to spell out TDD steps as sub-tasks (the development workflow enforces them)
 - Parent tasks require user approval before starting
 - Sub-tasks proceed without separate approval unless the agent encounters ambiguity
 - Checkboxes are marked `[x]` immediately upon completion, in the same interaction
 
-### 2.4 CONTEXT — Context Bundle
+### 2.4 CONTEXT: Context Bundle
 
 The curated set of files, schemas, docs, and prior VOS artifacts the AI agent needs. Assembled by the intent engineer.
 
@@ -127,11 +127,11 @@ The curated set of files, schemas, docs, and prior VOS artifacts the AI agent ne
 
 Rules:
 - Context is curated, not scraped. The intent engineer selects what the agent needs.
-- Include only what is relevant. More context is not better context — it is noise.
+- Include only what is relevant. More context is noise, not better context.
 - Reference prior VOSs that established patterns the current VOS should follow.
 - Include architecture decision records when the VOS touches architectural boundaries.
 
-### 2.5 OUTCOME — Outcome Hypothesis
+### 2.5 OUTCOME: Outcome Hypothesis
 
 The measurable business or user impact this VOS is expected to produce.
 
@@ -146,8 +146,8 @@ The measurable business or user impact this VOS is expected to produce.
 ```
 
 Rules:
-- Not every VOS moves a business KPI — infrastructure and refactoring VOSs may state technical metrics (latency, error rate, deployment time)
-- The hypothesis must be falsifiable — state what you expect to change and how you will observe it
+- Not every VOS moves a business KPI. Infrastructure and refactoring VOSs may state technical metrics (latency, error rate, deployment time)
+- The hypothesis must be falsifiable: state what you expect to change and how you will observe it
 - If you cannot state any expected outcome, question whether the VOS delivers user-observable value
 
 ## 3. VOS Lifecycle Tracking
@@ -180,11 +180,11 @@ The `.vos/<number>.last` file tracks the last VOS number. When creating a new VO
 
 These H2 sections are added when relevant:
 
-- **CONSTRAINTS** — Hard constraints (regulatory, technical, organizational)
-- **DESIGN DECISIONS** — Key decisions, rationale, and trade-offs
-- **ALTERNATIVES CONSIDERED** — Other approaches and why they were rejected
-- **ARCHITECTURE** — Architecture diagrams or decisions specific to this VOS
-- **CHALLENGES & SOLUTIONS** — Post-implementation: what went wrong and how it was resolved
+- **CONSTRAINTS**: Hard constraints (regulatory, technical, organizational)
+- **DESIGN DECISIONS**: Key decisions, rationale, and trade-offs
+- **ALTERNATIVES CONSIDERED**: Other approaches and why they were rejected
+- **ARCHITECTURE**: Architecture diagrams or decisions specific to this VOS
+- **CHALLENGES & SOLUTIONS**: Post-implementation: what went wrong and how it was resolved
 
 ## 5. Quality Checklist
 

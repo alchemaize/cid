@@ -1,4 +1,4 @@
-# Workspace Detection — Detailed Steps
+# Workspace Detection: Detailed Steps
 
 ## Purpose
 Analyze the workspace to determine project type, existing state, and next steps.
@@ -7,8 +7,8 @@ Analyze the workspace to determine project type, existing state, and next steps.
 
 ### Step 1: Check for Existing VOS State
 1. Look for `.vos/` directory
-2. If found, check for VOSs in `in-progress/` — these indicate resumed work
-3. If found, check for VOSs in `todo/` — these indicate queued work
+2. If found, check for VOSs in `in-progress/`; these indicate resumed work
+3. If found, check for VOSs in `todo/`; these indicate queued work
 4. Log findings
 
 ### Step 2: Scan Workspace

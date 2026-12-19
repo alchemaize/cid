@@ -10,11 +10,11 @@ CID operates as a pipeline with feedback edges:
 INTENT → CONTEXT → GENERATION → VERIFICATION → OBSERVATION → (back to INTENT)
 ```
 
-- **Intent** — Author the VOS (WHY, WHAT, outcome hypothesis)
-- **Context** — Curate the context bundle (code, schemas, prior VOSs)
-- **Generation** — AI agents execute the task plan via the adaptive workflow
-- **Verification** — Acceptance contracts run, TDD cycles, compliance checks
-- **Observation** — Shipped VOS instrumented in production, outcome hypothesis measured
+- **Intent**: Author the VOS (WHY, WHAT, outcome hypothesis)
+- **Context**: Curate the context bundle (code, schemas, prior VOSs)
+- **Generation**: AI agents execute the task plan via the adaptive workflow
+- **Verification**: Acceptance contracts run, TDD cycles, compliance checks
+- **Observation**: Shipped VOS instrumented in production, outcome hypothesis measured
 
 Observations feed back into new intents. The pipeline is the unit of work.
 
@@ -42,16 +42,16 @@ Every workflow execution operates on a Verifiable Outcome Slice (VOS):
 
 ## Stage Descriptions
 
-**INCEPTION PHASE** — Planning and Architecture
+**INCEPTION PHASE**: Planning and Architecture
 - Workspace Detection: Analyze workspace state and project type (ALWAYS)
-- Reverse Engineering: Analyze existing codebase (CONDITIONAL — brownfield only)
-- Requirements Validation: Validate VOS against codebase and requirements (ALWAYS — adaptive depth)
+- Reverse Engineering: Analyze existing codebase (CONDITIONAL, brownfield only)
+- Requirements Validation: Validate VOS against codebase and requirements (ALWAYS, adaptive depth)
 - User Stories: Create user stories and personas (CONDITIONAL)
 - Workflow Planning: Create execution plan (ALWAYS)
 - Application Design: Component and service design (CONDITIONAL)
 - Decomposition: Break into units of work (CONDITIONAL)
 
-**CONSTRUCTION PHASE** — Design, Implementation, Build and Test
+**CONSTRUCTION PHASE**: Design, Implementation, Build and Test
 - Functional Design: Business logic design per unit (CONDITIONAL)
 - NFR Requirements: Non-functional requirements and tech stack (CONDITIONAL)
 - NFR Design: NFR patterns and logical components (CONDITIONAL)
@@ -59,15 +59,15 @@ Every workflow execution operates on a Verifiable Outcome Slice (VOS):
 - Code Generation: TDD-first, incremental, per-unit (ALWAYS)
 - Build and Test: Full test suite, compliance checks (ALWAYS)
 
-**OPERATIONS PHASE** — Deployment and Observation
+**OPERATIONS PHASE**: Deployment and Observation
 - Deployment: Ship to target environment (CONDITIONAL)
 - Observation: Instrument outcome hypothesis measurement (CONDITIONAL)
 
 ## Key Principles
 
 - Phases execute only when they add value
-- Verification is upstream, not downstream — acceptance contracts before generation
+- Verification is upstream, not downstream: acceptance contracts come before generation
 - TDD red-green-refactor for all code generation
 - One sub-task at a time, user approval between parent tasks
 - Git discipline: commit at every checkpoint, clean tree before starting
-- VOS is the source of truth — if reality diverges from the plan, update the plan
+- VOS is the source of truth: if reality diverges from the plan, update the plan
