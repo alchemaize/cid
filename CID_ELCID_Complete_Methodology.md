@@ -2,7 +2,7 @@
 
 ## Document Purpose
 
-This is the full reference for the CID/ELCID methodology, the first software development framework designed from scratch for the assumption that AI does the implementation, humans do the intent and the verification, and the organization's job is to scale that pipeline without breaking it.
+This is the full reference for the CID/ELCID methodology, a software development framework built for the assumption that AI does the implementation, humans do the intent and the verification, and the organization's job is to scale that pipeline without breaking it.
 
 This document is structured for knowledge retrieval. It covers the full system: philosophy, team-level practice, enterprise governance, roles, metrics, artifacts, ceremonies, adoption path, compliance, and anti-patterns.
 

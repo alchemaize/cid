@@ -2,7 +2,7 @@
 
 **The development methodology for the AI-native era.**
 
-CID is the first software development framework designed from a blank sheet for the assumption that AI does the implementation, humans do the intent and the verification, and the team's job is to scale that pipeline without breaking it.
+CID is a software development framework built for the assumption that AI does the implementation, humans do the intent and the verification, and the team's job is to scale that pipeline without breaking it. Alchemaize's founders developed it independently; it works alongside AWS's AI-Driven Development Lifecycle (AI-DLC), adding the written intent, verification and weekly cadence that keep AI-built work tied to what was asked.
 
 ## The Problem
 

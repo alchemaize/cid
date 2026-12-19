@@ -21,7 +21,7 @@ With Kiro, Claude Code, Cursor, Copilot, and the next wave of agentic developmen
 
 The middle, the actual writing of code, is now a near-zero-cost operation. Frameworks that continue to optimize for the old middle are not just inefficient; they are actively harmful, because they impose human-paced coordination overhead on a system that no longer has a human-paced bottleneck.
 
-ELCID is built for the new constraint. It is the first development framework designed from a blank sheet for the assumption that AI does the implementation, humans do the intent and the verification, and the organization's job is to scale that pipeline without breaking it.
+ELCID is built for the new constraint. It is designed for the assumption that AI does the implementation, humans do the intent and the verification, and the organization's job is to scale that pipeline without breaking it.
 
 ---
 
